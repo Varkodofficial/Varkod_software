@@ -81,7 +81,11 @@ export default function Loader({ onFinish }) {
           />
         </div>
 
-        <p className="loader__tag">One Bond One Vision</p>
+        <div className="loader__tagline-block">
+          <span className="loader__tagline-divider" aria-hidden="true" />
+          <p className="loader__tagline-primary">Software Solutions Private Limited</p>
+          <p className="loader__tagline-secondary">One Bond · One Vision</p>
+        </div>
 
         <div className="loader__progress">
           <span />

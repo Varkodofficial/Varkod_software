@@ -1,44 +1,42 @@
 
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { CONTACT_EMAIL } from '../config.js'
 import useReveal from '../hooks/useReveal.js'
 import { spotlightMove } from '../hooks/spotlight.js'
-import Founders from './Founders.jsx'
 
 const marqueeItems = [
-  'One Bond',
-  'One Vision',
-  'Static Websites',
-  'Dynamic Apps',
+  'Websites',
+  'Mobile Applications',
+  'AI Agents',
+  'Automation',
   'Business Systems',
-  'Clean Code',
-  'Built To Scale',
+  'Custom Software',
+  'Digital Solutions',
 ]
 
 const services = [
   {
-    title: 'Web applications',
-    text: 'Fast, responsive React experiences that feel effortless on every screen, from phones to large monitors.',
-    tags: ['React', 'Responsive', 'Fast loading'],
+    title: 'Websites',
+    text: 'Professional, responsive and search-friendly websites that present your business clearly and turn visitors into enquiries.',
+    tags: ['Responsive Design', 'SEO-Friendly', 'Performance'],
     size: 'wide',
   },
   {
-    title: 'Business systems',
-    text: 'Secure admin panels, dashboards and data workflows powered by MySQL and shaped around how your team works.',
-    tags: ['MySQL', 'Admin panel'],
+    title: 'Mobile Applications',
+    text: 'Android and iOS applications that make your services accessible through smooth and user-friendly digital experiences.',
+    tags: ['Android', 'iOS'],
     size: 'narrow',
   },
   {
-    title: 'Custom software',
-    text: 'Tailor-made solutions designed from your real processes, never from a generic template.',
-    tags: ['Tailored', 'Scalable'],
+    title: 'AI Agents & Automation',
+    text: 'Intelligent AI agents and automated workflows that assist with customer interactions, repetitive tasks and business processes.',
+    tags: ['AI Agents', 'Workflow Automation'],
     size: 'narrow',
   },
   {
-    title: 'Launch and support',
-    text: 'We stay with you after launch with hosting, maintenance, security updates and room to grow.',
-    tags: ['Hosting', 'Maintenance', 'Growth'],
+    title: 'Custom Software & Business Systems',
+    text: "Custom applications, dashboards and management systems designed around your organisation's specific workflows and operational needs.",
+    tags: ['Custom Software', 'Dashboards', 'Business Systems'],
     size: 'wide',
   },
 ]
@@ -47,49 +45,49 @@ const services = [
 const pillars = [
   {
     theme: 'cream',
-    title: 'One bond, one standard',
-    text: 'Four founders who care about the same outcome. Your project is never handed off to strangers.',
+    title: 'Built Around Your Business',
+    text: 'We understand your requirements and build solutions around your goals, customers and everyday operations.',
   },
   {
     theme: 'dark',
-    title: 'Clean, secure foundations',
-    text: 'Structured code, validated inputs and proper authentication from day one, not as an afterthought.',
+    title: 'Practical Technology',
+    text: 'We focus on useful, maintainable solutions that address real business challenges without unnecessary complexity.',
   },
   {
     theme: 'outline',
-    title: 'Built to grow',
-    text: 'Start with what you need today and expand tomorrow without rebuilding the foundation.',
+    title: 'Clear Communication',
+    text: 'Transparent project discussions, clear expectations and regular updates keep you informed throughout development.',
   },
 ]
 
-// Sample case studies. Replace these with your real projects.
+// Genuine projects and internal development concepts.
 const showcase = [
   {
-    mark: 'BK',
-    type: 'Static website',
-    title: 'Neighbourhood bakery website',
-    line: 'Mobile-first menu, opening hours and click-to-call for a local bakery.',
+    mark: 'GB',
+    type: 'Product · In Development',
+    title: 'GradBridge',
+    line: 'An educational and career guidance platform designed to help students explore college opportunities, discover learning pathways and track their academic progress.',
     visual: 'a',
   },
   {
-    mark: 'TC',
-    type: 'Dynamic app',
-    title: 'Tuition enrolment portal',
-    line: 'Online batch enrolment with student login and an admin panel.',
+    mark: 'AI',
+    type: 'Internal Project · In Development',
+    title: 'AI Workflow & Task Agent [CONFIRM]',
+    line: 'Intelligent AI-assisted workflow system designed to automate customer enquiries, data extraction and routine business processes.',
     visual: 'b',
   },
   {
-    mark: 'WS',
-    type: 'Dynamic app',
-    title: 'Warehouse stock manager',
-    line: 'Live stock in and out, low-stock alerts and printable reports.',
+    mark: 'BS',
+    type: 'Internal Project · In Development',
+    title: 'Custom Business Operations Dashboard [CONFIRM]',
+    line: 'Purpose-built management platform for real-time inventory tracking, role-based administration and operational reporting.',
     visual: 'c',
   },
   {
-    mark: 'EV',
-    type: 'Static website',
-    title: 'One-week event landing page',
-    line: 'A fast, shareable page with schedule and registration in one place.',
+    mark: 'CC',
+    type: 'Confidential Client · In Development',
+    title: 'Commercial Web Platform [CONFIRM]',
+    line: 'Responsive, performance-optimised web presence engineered for clear service presentation and customer enquiry generation.',
     visual: 'd',
   },
 ]
@@ -141,43 +139,41 @@ export default function Home() {
         <div className="container hero__grid">
           <div className="hero__copy">
             <p className="eyebrow hero__eyebrow">
-              VARKOD Software Solution
+              VARKOD SOFTWARE SOLUTIONS
             </p>
 
             <h1 className="hero__title">
               <span className="line">
-                <span style={{ '--i': 0 }}>We engineer</span>
+                <span style={{ '--i': 0 }}>Technology</span>
               </span>
               <span className="line">
-                <span style={{ '--i': 1 }}>software that</span>
+                <span style={{ '--i': 1 }}>solutions for a</span>
               </span>
               <span className="line">
                 <span style={{ '--i': 2 }}>
-                  <em>lasts.</em>
+                  <em>smarter business.</em>
                 </span>
               </span>
             </h1>
 
             <p className="hero__lead">
-              Four founders. One standard. We design, build and support web platforms
-              that are fast, secure and built to grow with your business, from the
-              first line of code to the day you scale.
+              We build custom websites, mobile applications, AI agents and digital business systems that help companies modernise operations, automate tasks and grow with confidence.
             </p>
 
             <div className="hero__actions">
-              <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--solid">
-                Start your project <span className="btn__arrow">→</span>
-              </a>
+              <Link to="/contact" className="btn btn--solid">
+                Discuss Your Project <span className="btn__arrow">→</span>
+              </Link>
 
-              <Link to="/projects" className="btn btn--ghost">
-                View our work
+              <Link to="/services" className="btn btn--ghost">
+                Explore Our Solutions
               </Link>
             </div>
 
             <ul className="hero__meta">
-              <li>Founder-led</li>
-              <li>Secure by design</li>
-              <li>Built to scale</li>
+              <li>Websites &amp; Mobile Apps</li>
+              <li>AI Agents &amp; Automation</li>
+              <li>Custom Business Software</li>
             </ul>
           </div>
 
@@ -200,6 +196,16 @@ export default function Home() {
                 decoding="async"
                 fetchPriority="high"
               />
+
+              <div className="hero__logo-caption">
+                <span className="hero__logo-divider" aria-hidden="true" />
+                <p className="hero__logo-tagline hero__logo-tagline--primary">
+                  Software Solutions Private Limited
+                </p>
+                <p className="hero__logo-tagline hero__logo-tagline--secondary">
+                  One Bond · One Vision
+                </p>
+              </div>
             </div>
 
             <div className="hero__badge" aria-hidden="true">
@@ -216,7 +222,7 @@ export default function Home() {
                     textLength="486"
                     lengthAdjust="spacing"
                   >
-                    VARKOD SOFTWARE SOLUTION • ONE BOND ONE VISION •
+                    VARKOD SOFTWARE SOLUTIONS • TECHNOLOGY SOLUTIONS •
                   </textPath>
                 </text>
               </svg>
@@ -255,11 +261,11 @@ export default function Home() {
       <section className="section" id="services">
         <div className="container">
           <header className="section__head" data-reveal>
-            <p className="eyebrow">What we build</p>
+            <p className="eyebrow">What We Build</p>
             <h2 className="section__title">
-              Built for ambition.
+              Digital Solutions for
               <br />
-              Engineered for reliability.
+              Modern Businesses.
             </h2>
           </header>
 
@@ -284,7 +290,9 @@ export default function Home() {
 
                 <ul className="bento__tags">
                   {service.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
+                    <li className="bento__tag" key={tag}>
+                      {tag}
+                    </li>
                   ))}
                 </ul>
               </article>
@@ -299,9 +307,9 @@ export default function Home() {
           <div data-reveal>
             <p className="eyebrow">Why VARKOD</p>
             <h2 className="section__title">
-              Four minds.
+              Why Businesses
               <br />
-              One bond. One vision.
+              Choose VARKOD
             </h2>
           </div>
 
@@ -326,31 +334,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- FOUNDERS ---------- */}
-      <Founders />
-
-      {/* ---------- PROJECTS SHOWCASE (horizontal track) ---------- */}
+      {/* ---------- FEATURED WORK SHOWCASE (horizontal track) ---------- */}
       <section className="showcase" id="projects">
         <div className="container">
           <header className="showcase__head" data-reveal>
             <div>
-              <p className="eyebrow">Selected work</p>
+              <p className="eyebrow">Our Work</p>
               <h2 className="section__title">
-                Case studies
+                Technology Ideas
                 <br />
-                from our desk.
+                Taking Shape.
               </h2>
             </div>
 
             <Link to="/projects" className="showcase__all">
-              View all case studies <span>→</span>
+              View All Projects <span>→</span>
             </Link>
           </header>
 
           <div
             className="showcase__track"
             role="list"
-            aria-label="Case studies"
+            aria-label="Featured projects"
           >
             {showcase.map((project, i) => (
               <article
@@ -385,23 +390,22 @@ export default function Home() {
       {/* ---------- CALL TO ACTION ---------- */}
       <section className="cta" id="contact">
         <div className="container cta__inner" data-reveal>
-          <p className="eyebrow">Let&apos;s build together</p>
+          <p className="eyebrow">Let&apos;s Build Something Useful</p>
 
           <h2 className="cta__title">
-            Ready to build
+            Have an Idea?
             <br />
-            something that lasts?
+            Let&apos;s Turn It Into Reality.
           </h2>
 
           <p className="section__text">
-            Share your idea with us. We will come back with a clear plan, a realistic
-            timeline and honest next steps.
+            Tell us about your business challenge or technology idea. Let&apos;s discuss a practical solution and the next steps.
           </p>
 
           <div className="cta__actions">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--solid">
-              Start the conversation <span className="btn__arrow">→</span>
-            </a>
+            <Link to="/contact" className="btn btn--solid">
+              Start a Project <span className="btn__arrow">→</span>
+            </Link>
           </div>
         </div>
       </section>

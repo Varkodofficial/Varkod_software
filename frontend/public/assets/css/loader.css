@@ -153,7 +153,48 @@
   }
 }
 
-/* Tagline */
+/* Tagline block */
+.loader__tagline-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 2.4s forwards;
+}
+
+.loader__tagline-divider {
+  display: block;
+  width: min(120px, 35%);
+  height: 1px;
+  background: var(--cream-line);
+  margin-bottom: 4px;
+}
+
+.loader__tagline-primary {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.72rem, 2vw, 0.92rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+  line-height: 1.35;
+}
+
+.loader__tagline-secondary {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 1.5vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cream-80);
+  line-height: 1.35;
+}
+
+/* Tagline legacy fallback */
 .loader__tag {
   padding-left: 0.5em; /* balances the trailing letter-spacing */
   font-family: var(--font-display);

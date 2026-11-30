@@ -24,7 +24,7 @@ const FROM_EMAIL =
   'VARKOD Website <onboarding@resend.dev>'
 
 // Send contact enquiry
-async function sendContactEmail({ name, email, subject, message }) {
+async function sendContactEmail({ name, email, phone, subject, message }) {
   const { data, error } = await resend.emails.send({
     from: FROM_EMAIL,
 
@@ -40,6 +40,7 @@ async function sendContactEmail({ name, email, subject, message }) {
       '',
       `Name: ${name}`,
       `Email: ${email}`,
+      `Phone: ${phone || '-'}`,
       `Subject: ${subject}`,
       '',
       'Message:',

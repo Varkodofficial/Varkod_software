@@ -3,62 +3,107 @@ import { Link } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
 import { spotlightMove } from '../hooks/spotlight.js'
 
-// Sample case studies. Replace these with your real projects.
+// Genuine projects and internal development concepts.
 // theme: 'paper' | 'forest' | 'lime' | 'split'
 const projects = [
   {
     id: 1,
-    type: 'Static',
+    type: 'Websites',
+    status: 'In Development · Internal Product',
     theme: 'paper',
-    mark: 'BK',
-    title: 'Neighbourhood bakery website',
-    client: 'Local food business',
+    mark: 'GB',
+    title: 'GradBridge – Career & Educational Guidance Platform',
+    client: 'VARKOD Internal Product',
     challenge:
-      'Customers kept calling to ask for opening hours and today’s menu, and the old page was hard to read on phones.',
-    built: ['Mobile-first one-page website', 'Menu section and opening hours', 'Map link and click-to-call button', 'Simple contact form'],
-    stack: ['React', 'Vite', 'CSS'],
+      'Students frequently lack structured guidance to evaluate college eligibility, explore career roadmaps, and systematically monitor their learning progress.',
+    built: [
+      'College suggestions based on academic eligibility criteria',
+      'Curated learning and language acquisition roadmaps',
+      'Daily practice exercises and study milestone tracking',
+      'Personalised student progress dashboard [CONFIRM]',
+    ],
+    stack: ['React', 'Vite', 'Node.js', 'PostgreSQL [CONFIRM]'],
   },
   {
     id: 2,
-    type: 'Dynamic',
+    type: 'AI Agents',
+    status: 'In Development · Internal Project',
     theme: 'forest',
-    mark: 'TC',
-    title: 'Tuition centre enrolment portal',
-    client: 'Education provider',
+    mark: 'AI',
+    title: 'Intelligent Query & Workflow Agent [CONFIRM]',
+    client: 'VARKOD Internal Project',
     challenge:
-      'Students joined batches through phone calls and paper forms, which made tracking seats slow and error-prone.',
-    built: ['Online enrolment and batch selection', 'Student and staff login', 'Admin panel to manage batches and seats', 'Confirmation emails after enrolment'],
-    stack: ['React', 'Express', 'MySQL'],
+      'Businesses frequently face high volume repetitive customer inquiries and manual data routing across tools, leading to communication bottlenecks.',
+    built: [
+      'Automated customer enquiry handling and categorization',
+      'Structured information extraction and data routing',
+      'Integration connectors for business communication tools [CONFIRM]',
+      'Escalation alerts for administrative review',
+    ],
+    stack: ['Python [CONFIRM]', 'Node.js', 'Workflow Automation'],
   },
   {
     id: 3,
-    type: 'Dynamic',
+    type: 'Business Systems',
+    status: 'In Development · Confidential Client',
     theme: 'lime',
-    mark: 'WS',
-    title: 'Warehouse stock manager',
-    client: 'Small distribution team',
-    challenge: 'Stock levels lived in spreadsheets, so fast-moving items ran out without any warning.',
-    built: ['Product records with categories', 'Stock in and stock out log', 'Low-stock alerts on the dashboard', 'Printable monthly reports'],
-    stack: ['React', 'Express', 'MySQL'],
+    mark: 'BS',
+    title: 'Operations Management System [CONFIRM]',
+    client: 'Confidential Client',
+    challenge:
+      'Managing inventory, order tracking and team workflows via multiple disconnected spreadsheets led to reporting delays and operational friction.',
+    built: [
+      'Centralised operations dashboard with role-based access',
+      'Real-time inventory tracking and order status workflows',
+      'Automated status summaries and operational reports',
+      'Secure database architecture with audit logging',
+    ],
+    stack: ['React', 'Node.js', 'Express', 'MySQL'],
   },
   {
     id: 4,
-    type: 'Static',
+    type: 'Websites',
+    status: 'In Development · Confidential Client',
     theme: 'split',
-    mark: 'EV',
-    title: 'One-week event landing page',
-    client: 'Community event',
+    mark: 'WP',
+    title: 'Corporate Digital Presence Platform [CONFIRM]',
+    client: 'Confidential Client',
     challenge:
-      'The event needed a fast, shareable page within a week, with the schedule and registration in one place.',
-    built: ['Single-page site with schedule and speakers', 'Registration link and countdown', 'Fast loading on mobile networks', 'Clean social preview when shared'],
-    stack: ['React', 'Vite'],
+      'The client required a modern, responsive website to clearly present their services to international business prospects and capture verified enquiries.',
+    built: [
+      'Responsive, multi-device interface with optimised loading speeds',
+      'Structured service presentation and search-friendly architecture',
+      'Validated client enquiry and lead capture flow',
+      'Cross-platform performance and accessibility optimisation',
+    ],
+    stack: ['React', 'Vite', 'Modern CSS'],
+  },
+  {
+    id: 5,
+    type: 'Mobile Applications',
+    status: 'In Development · Internal Concept',
+    theme: 'paper',
+    mark: 'MA',
+    title: 'Client Service & Booking Mobile App [CONFIRM]',
+    client: 'Internal Concept',
+    challenge:
+      'Service businesses require real-time appointment scheduling, booking confirmations, and direct customer notifications without manual coordination.',
+    built: [
+      'User-friendly booking and appointment calendar flow',
+      'Push notification reminders for service confirmations',
+      'Secure authentication and user profile management',
+      'Cross-platform Android & iOS interface framework',
+    ],
+    stack: ['Mobile Framework [CONFIRM]', 'Node.js API'],
   },
 ]
 
 const filters = [
-  { value: 'All', label: 'All work' },
-  { value: 'Static', label: 'Static websites' },
-  { value: 'Dynamic', label: 'Dynamic apps' },
+  { value: 'All', label: 'All Work' },
+  { value: 'Websites', label: 'Websites' },
+  { value: 'Mobile Applications', label: 'Mobile Applications' },
+  { value: 'AI Agents', label: 'AI Agents' },
+  { value: 'Business Systems', label: 'Business Systems' },
 ]
 
 export default function Projects() {
@@ -78,13 +123,12 @@ export default function Projects() {
       {/* ---------- HERO ---------- */}
       <section className="pj-hero">
         <div className="container">
-          <p className="eyebrow">Our work</p>
+          <p className="eyebrow">Our Projects</p>
           <h1 className="pj-hero__title">
-            Case studies that show how we think.
+            Digital Solutions Taking Shape.
           </h1>
           <p className="pj-hero__text">
-            Each project starts with a real problem. Open a card to see what we found, what we
-            built and which tools we chose.
+            Explore the software, applications and digital solutions we are developing, including internal products and client-focused projects.
           </p>
         </div>
       </section>
@@ -113,8 +157,6 @@ export default function Projects() {
               const isFeatured = filter === 'All' && i === 0
 
               return (
-                // The wrapper carries the reveal animation. React never changes its class,
-                // so the card stays visible when it opens or the filter changes.
                 <div
                   key={project.id}
                   className="pj-slot"
@@ -128,7 +170,7 @@ export default function Projects() {
                   >
                     <header className="pc-head">
                       <span className="pc-chip">
-                        {project.type === 'Static' ? 'Static website' : 'Dynamic app'}
+                        {project.status}
                       </span>
                       <span className="pc-num">{String(project.id).padStart(2, '0')}</span>
                     </header>
@@ -142,7 +184,7 @@ export default function Projects() {
 
                       <div className="pc-more">
                         <div className="pc-more__inner">
-                          <p className="pc-label">What we built</p>
+                          <p className="pc-label">What We Are Building</p>
                           <ul className="pc-list">
                             {project.built.map((item) => (
                               <li key={item}>{item}</li>
@@ -162,7 +204,7 @@ export default function Projects() {
                         aria-expanded={isOpen}
                         onClick={() => setOpenId(isOpen ? null : project.id)}
                       >
-                        {isOpen ? 'Close case study' : 'Open case study'}
+                        {isOpen ? 'Close details' : 'Open details'}
                         <span aria-hidden="true">→</span>
                       </button>
                     </div>
@@ -177,12 +219,12 @@ export default function Projects() {
       {/* ---------- CTA ---------- */}
       <section className="pj-cta">
         <div className="container pj-cta__inner" data-reveal>
-          <h2 className="pj-cta__title">Have a project in mind?</h2>
+          <h2 className="pj-cta__title">Have a Project in Mind?</h2>
           <p className="section__text">
-            Tell us what you want to build. It could be the next case study we share here.
+            Tell us about your business challenge or technology idea. Let&apos;s discuss a practical solution and the next steps.
           </p>
           <Link to="/contact" className="btn btn--solid">
-            Start your project <span className="btn__arrow">→</span>
+            Discuss Your Project <span className="btn__arrow">→</span>
           </Link>
         </div>
       </section>

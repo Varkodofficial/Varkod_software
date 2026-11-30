@@ -10,8 +10,8 @@ export default function Footer() {
         <div className="footer__brand">
           <img src="/assets/images/varkod-logo.png" alt="" className="footer__logo" />
           <div>
-            <p className="footer__name">VARKOD Software Solution</p>
-            <p className="footer__tag">One bond. One vision.</p>
+            <p className="footer__name">VARKOD Software Solutions</p>
+            <p className="footer__tag">AI, Web, Mobile &amp; Business Solutions.</p>
           </div>
         </div>
 
@@ -30,7 +30,7 @@ export default function Footer() {
         </nav>
 
         <p className="footer__copy">
-          © {new Date().getFullYear()} VARKOD Software Solution. All rights reserved.
+          © {new Date().getFullYear()} VARKOD Software Solutions. All rights reserved.
         </p>
       </div>
     </footer>

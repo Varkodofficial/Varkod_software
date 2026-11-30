@@ -1,56 +1,53 @@
-
-import { founders } from '../config.js'
+import { CONTACT_EMAIL, founders } from '../config.js'
 
 export default function Founders() {
   return (
-    <section className="founders" id="team" aria-labelledby="founders-title">
+    <section className="about-section about-founders" id="team">
       <div className="container">
-        <div className="founders__panel">
-          <header className="founders__head" data-reveal>
-            <div>
-              <p className="founders__eyebrow">Founding team</p>
-              <h2 className="founders__title" id="founders-title">
-                Meet the founders
-              </h2>
-            </div>
+        <header className="about-founders__head" data-reveal>
+          <p className="eyebrow">Our founders</p>
+          <h2 className="about-title">One Bond. One Vision.</h2>
+          <p className="about-founders__lead">
+            Four founders, one standard. Every project is led by people who stay accountable after launch.
+          </p>
+        </header>
 
-            <p className="founders__text">
-              Four founders, one bond, one vision. Every project is led by the people
-              who will also be there after launch.
-            </p>
-          </header>
+        <div className="founders-grid">
+          {founders.map((founder, i) => (
+            <article
+              className="founder-card"
+              key={founder.photo}
+              data-reveal
+              style={{ '--d': `${i * 100}ms` }}
+            >
+              <div className="founder-card__media">
+                <span className="founder-card__num">0{i + 1}</span>
+                <img
+                  src={founder.photo}
+                  alt={founder.name}
+                  className="founder-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
-          <div className="founders__grid">
-            {founders.map((founder, i) => (
-              <article
-                className="founder"
-                key={founder.photo}
-                data-reveal
-                style={{ '--d': `${i * 120}ms` }}
-              >
-                <div className="founder__frame">
-                  <img
-                    src={founder.photo}
-                    alt={`${founder.name} - ${founder.role} at VARKOD Software Solutions`}
-                    width="800"
-                    height="1000"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+              <div className="founder-card__body">
+                <h3 className="founder-card__name">{founder.name}</h3>
+                <p className="founder-card__role">{founder.role}</p>
+                <p className="founder-card__desc">{founder.bio}</p>
 
-                <div className="founder__caption">
-                  <h3 className="founder__name">{founder.name}</h3>
-                  <p className="founder__role">{founder.role}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="founders__band" data-reveal>
-            <p className="founders__band-title">One bond. One vision.</p>
-            <p className="founders__band-text">Four founders · One standard</p>
-          </div>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                    `Message for ${founder.name}`,
+                  )}`}
+                  className="founder-card__cta"
+                  aria-label={`Email ${founder.name}`}
+                >
+                  Contact via Email <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

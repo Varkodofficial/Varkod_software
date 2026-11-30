@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
 import { spotlightMove } from '../hooks/spotlight.js'
@@ -5,85 +6,130 @@ import { spotlightMove } from '../hooks/spotlight.js'
 const services = [
   {
     index: '01',
-    tag: 'Fast and light',
-    title: 'Static websites',
-    text: 'Clean, quick-loading pages for brands, portfolios, events and landing pages. Easy to keep up to date and easy for search engines to read.',
-    best: 'Brochure sites, portfolios, event pages',
-    points: ['Responsive', 'Search-friendly', 'Low running cost'],
+    tag: 'Your Digital Presence',
+    title: 'Website Development',
+    text: 'Modern, responsive and search-friendly websites for businesses, startups, brands, service providers and digital platforms.',
+    best: 'Business websites, landing pages, portals and online platforms.',
+    points: ['Responsive Design', 'SEO-Friendly Structure', 'Performance Optimisation'],
   },
   {
     index: '02',
-    tag: 'Data-driven',
-    title: 'Dynamic web apps',
-    text: 'Sites that respond to users and change with data. Logins, dashboards, bookings, order tracking and admin panels.',
-    best: 'Portals, booking sites, member areas',
-    points: ['Secure login', 'MySQL database', 'Admin panel'],
+    tag: "Services at Your Customers' Fingertips",
+    title: 'Mobile App Development',
+    text: 'Android and iOS applications designed to deliver smooth, accessible and useful mobile experiences.',
+    best: 'Customer applications, booking platforms and service applications.',
+    points: ['Android and iOS', 'User-Friendly Interfaces', 'Secure Authentication'],
   },
   {
     index: '03',
-    tag: 'Run your operations',
-    title: 'Business systems',
-    text: 'Software for stock, billing, staff records, customers and reports, designed around how your team already works.',
-    best: 'Inventory, billing, staff management',
-    points: ['Role-based access', 'Printable reports', 'Easy to extend'],
+    tag: 'Intelligent Workflows',
+    title: 'AI Agents & Automation',
+    text: 'AI-powered agents and automated workflows that can assist with customer queries, information processing, routine tasks and connected business operations.',
+    best: 'Customer support, lead assistance, information processing and internal workflows.',
+    points: ['Customised AI Workflows', 'Tool Integrations', 'Task Automation'],
   },
   {
     index: '04',
-    tag: 'Built for you',
-    title: 'Custom software',
-    text: 'When off-the-shelf tools do not fit, we design and build the software your process needs, from a clear plan to a working product.',
-    best: 'Anything your process needs',
-    points: ['Scoped from your processes', 'Clean, documented code'],
+    tag: 'Better Business Operations',
+    title: 'Custom Software & Business Systems',
+    text: 'Purpose-built software, dashboards, admin panels and management systems that help businesses organise their operations and information.',
+    best: 'Inventory management, billing, business administration and operational reporting.',
+    points: ['Custom Dashboards', 'Role-Based Access', 'Scalable Architecture'],
   },
   {
     index: '05',
-    tag: 'We stay with you',
-    title: 'Launch and support',
-    text: 'Hosting setup, testing, deployment, maintenance, security updates and new features as your business grows.',
-    best: 'Every project, from day one',
-    points: ['Deployment', 'Security checks', 'Support plans'],
+    tag: 'Beyond Development',
+    title: 'Deployment & Technical Support',
+    text: 'Testing, deployment, hosting configuration, maintenance and technical improvements to help your digital solutions remain useful after launch.',
+    best: 'New applications, existing platforms and ongoing improvements.',
+    points: ['Application Testing', 'Deployment Assistance', 'Maintenance & Updates'],
   },
 ]
 
 const steps = [
-  { title: 'Listen', text: 'We learn your goals, your customers and the problem you want solved.' },
-  { title: 'Plan', text: 'We agree on scope, timeline and cost in plain language before any code is written.' },
-  { title: 'Design', text: 'You see screens and flows early, so changes are quick and cheap.' },
-  { title: 'Build', text: 'We build in stages and test on real phones and browsers.' },
-  { title: 'Launch', text: 'We deploy, train your team and keep improving with you.' },
+  {
+    title: 'Listen',
+    text: 'We understand your business, requirements, customers and the problem you want to solve.',
+  },
+  {
+    title: 'Plan',
+    text: 'We define the scope, expected deliverables, timeline and project cost before development begins.',
+  },
+  {
+    title: 'Design',
+    text: 'We plan the user experience and application flow so the solution is clear and easy to use.',
+  },
+  {
+    title: 'Build',
+    text: 'We develop the solution in stages and test its functionality throughout the process.',
+  },
+  {
+    title: 'Launch',
+    text: 'We assist with deployment and discuss ongoing support and future improvements.',
+  },
 ]
 
 const marqueeItems = [
-  'Static websites',
-  'Dynamic web apps',
-  'Business systems',
-  'Custom software',
-  'Launch and support',
+  'Websites',
+  'Mobile Applications',
+  'AI Agents',
+  'Business Solutions',
+  'Development & Support',
 ]
 
 export default function Services() {
   useReveal()
+  const gridRef = useRef(null)
+
+  // Smoothly slide horizontal track when cursor moves towards the right side (near card 03) to reveal 04 and 05
+  const handleGridPointerMove = (e) => {
+    spotlightMove(e)
+    const el = gridRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const relX = (e.clientX - rect.left) / rect.width
+    const maxScroll = el.scrollWidth - el.clientWidth
+    if (maxScroll <= 0) return
+
+    if (relX > 0.62) {
+      const factor = Math.min(1, (relX - 0.62) / 0.35)
+      el.scrollTo({ left: factor * maxScroll, behavior: 'smooth' })
+    } else if (relX < 0.28) {
+      const factor = Math.max(0, relX / 0.28)
+      el.scrollTo({ left: factor * (maxScroll * 0.2), behavior: 'smooth' })
+    }
+  }
+
+  const handleGridWheel = (e) => {
+    const el = gridRef.current
+    if (!el) return
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && el.scrollWidth > el.clientWidth) {
+      const atStart = el.scrollLeft <= 0
+      const atEnd = Math.ceil(el.scrollLeft) >= el.scrollWidth - el.clientWidth
+      if ((e.deltaY > 0 && !atEnd) || (e.deltaY < 0 && !atStart)) {
+        el.scrollLeft += e.deltaY
+      }
+    }
+  }
 
   return (
     <main>
       {/* ---------- HERO ---------- */}
       <section className="svc-hero">
         <div className="container">
-          <p className="eyebrow" data-reveal>What we do</p>
+          <p className="eyebrow" data-reveal>Our Services</p>
           <h1 className="svc-hero__title" data-reveal>
-            Services built around <em>how you work.</em>
+            Technology Solutions Built Around <em>Your Business.</em>
           </h1>
           <p className="svc-hero__text" data-reveal>
-            Whether you need a fast website that presents your brand or a secure system
-            that runs your daily work, we plan it with you, build it cleanly and stay with
-            you after launch.
+            From websites and mobile applications to AI agents, automation and custom business systems, we develop practical digital solutions that support your business goals.
           </p>
           <div className="svc-hero__actions" data-reveal>
             <Link to="/contact" className="btn btn--solid">
-              Start a project <span className="btn__arrow">→</span>
+              Discuss Your Project <span className="btn__arrow">→</span>
             </Link>
             <Link to="/projects" className="btn btn--ghost">
-              See our case studies
+              Explore Our Work
             </Link>
           </div>
         </div>
@@ -103,7 +149,12 @@ export default function Services() {
       {/* ---------- SERVICE CARDS ---------- */}
       <section className="section">
         <div className="container">
-          <div className="svc-grid">
+          <div
+            className="svc-grid"
+            ref={gridRef}
+            onPointerMove={handleGridPointerMove}
+            onWheel={handleGridWheel}
+          >
             {services.map((service, i) => (
               <article
                 className="svc-card spot"
@@ -132,57 +183,57 @@ export default function Services() {
         </div>
       </section>
 
-      {/* ---------- STATIC VS DYNAMIC ---------- */}
+      {/* ---------- READY-MADE VS CUSTOM COMPARISON ---------- */}
       <section className="svc-versus">
         <div className="container">
           <header className="svc-versus__head" data-reveal>
-            <p className="eyebrow">Choosing the right approach</p>
-            <h2 className="section__title">Static or dynamic? We will help you decide.</h2>
+            <p className="eyebrow">Choosing the Right Approach</p>
+            <h2 className="section__title">Ready-Made Software or Custom-Built Solutions?</h2>
           </header>
 
           <div className="svc-versus__grid">
             <article className="svc-side" data-reveal>
-              <p className="svc-side__label">Static website</p>
-              <h3 className="svc-side__title">Information first</h3>
+              <p className="svc-side__label">Ready-Made Software</p>
+              <h3 className="svc-side__title">Standard Capabilities</h3>
               <dl>
                 <div className="svc-side__row">
-                  <dt>Loads</dt>
-                  <dd>Very fast, because every page is ready in advance.</dd>
+                  <dt>Initial Cost</dt>
+                  <dd>Lower upfront setup cost with ongoing monthly or annual subscription fees.</dd>
                 </div>
                 <div className="svc-side__row">
-                  <dt>Content</dt>
-                  <dd>Updated now and then, not every day.</dd>
+                  <dt>Customisation</dt>
+                  <dd>Configurable within preset templates; limited to vendor feature roadmaps.</dd>
                 </div>
                 <div className="svc-side__row">
-                  <dt>Users</dt>
-                  <dd>Visitors read and browse, without accounts.</dd>
+                  <dt>Control &amp; Ownership</dt>
+                  <dd>Hosted and managed by third-party vendors subject to their policy changes.</dd>
                 </div>
                 <div className="svc-side__row">
                   <dt>Best for</dt>
-                  <dd>Brands, portfolios, landing pages and events.</dd>
+                  <dd>Standard business needs where pre-built workflows already match your requirements.</dd>
                 </div>
               </dl>
             </article>
 
             <article className="svc-side svc-side--dark" data-reveal style={{ '--d': '120ms' }}>
-              <p className="svc-side__label">Dynamic application</p>
-              <h3 className="svc-side__title">Action first</h3>
+              <p className="svc-side__label">Custom-Built Solutions</p>
+              <h3 className="svc-side__title">Tailored to Your Operations</h3>
               <dl>
                 <div className="svc-side__row">
-                  <dt>Loads</dt>
-                  <dd>Pages are built from live data, so they stay current.</dd>
+                  <dt>Initial Cost</dt>
+                  <dd>Dedicated development investment designed for long-term operational efficiency.</dd>
                 </div>
                 <div className="svc-side__row">
-                  <dt>Content</dt>
-                  <dd>Your team manages it through an admin panel.</dd>
+                  <dt>Customisation</dt>
+                  <dd>Tailored directly around your organisation&apos;s specific workflows, data and integrations.</dd>
                 </div>
                 <div className="svc-side__row">
-                  <dt>Users</dt>
-                  <dd>Visitors sign in, book, order or track things.</dd>
+                  <dt>Control &amp; Ownership</dt>
+                  <dd>Full ownership of application code, architecture and proprietary business data.</dd>
                 </div>
                 <div className="svc-side__row">
                   <dt>Best for</dt>
-                  <dd>Portals, dashboards, booking and business systems.</dd>
+                  <dd>Workflows and operational requirements that standard off-the-shelf software cannot provide.</dd>
                 </div>
               </dl>
             </article>
@@ -190,24 +241,24 @@ export default function Services() {
         </div>
       </section>
 
-      {/* ---------- PROCESS ---------- */}
+      {/* ---------- DEVELOPMENT PROCESS ---------- */}
       <section className="section">
         <div className="container">
           <header data-reveal>
-            <p className="eyebrow">How we work</p>
-            <h2 className="section__title">From first call to live product.</h2>
+            <p className="eyebrow">How We Work</p>
+            <h2 className="section__title">From First Discussion to Launch.</h2>
           </header>
 
-          <ol className="svc-process" data-reveal>
+          <div className="svc-process" data-reveal>
             <span className="svc-process__line" aria-hidden="true" />
             {steps.map((step, i) => (
-              <li className="svc-step" key={step.title}>
+              <div className="svc-step" key={step.title}>
                 <span className="svc-step__dot">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="svc-step__title">{step.title}</h3>
                 <p className="svc-step__text">{step.text}</p>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
@@ -216,10 +267,10 @@ export default function Services() {
         <div className="container svc-cta__inner" data-reveal>
           <h2 className="svc-cta__title">Not sure which service you need?</h2>
           <p className="section__text">
-            Tell us about your goals and we will suggest the right approach, with no obligation.
+            Tell us about your business goals and technology requirements. We will discuss a suitable approach, with no obligation.
           </p>
           <Link to="/contact" className="btn btn--solid">
-            Talk to our founders <span className="btn__arrow">→</span>
+            Discuss Your Project <span className="btn__arrow">→</span>
           </Link>
         </div>
       </section>

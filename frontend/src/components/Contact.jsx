@@ -5,17 +5,15 @@ import {
   API_BASE_URL,
 } from '../config.js'
 
-
 import RichTextEditor from './RichTextEditor.jsx'
-
 import useReveal from '../hooks/useReveal.js'
 
 const projectTypes = [
-  'Static website',
-  'Dynamic web application',
-  'Business management system',
-  'Custom software',
-  'Not sure yet',
+  'Website',
+  'Mobile Application',
+  'AI Agent / Automation',
+  'Custom Software / Business System',
+  'Other / Not Sure Yet',
 ]
 
 const emptyForm = {
@@ -179,12 +177,11 @@ export default function Contact() {
           </p>
 
           <h1 className="ct-hero__title" data-reveal>
-            Tell us what you want to build.
+            Let&apos;s Discuss Your Next Project.
           </h1>
 
           <p className="ct-hero__text" data-reveal>
-            Share the basics and a short description. We will reply with a clear plan, a
-            realistic timeline and honest next steps.
+            Tell us about your business, idea or technical requirements. Share what you want to build, and we will discuss a suitable approach and the next steps.
           </p>
         </div>
       </section>
@@ -211,8 +208,13 @@ export default function Contact() {
               <span className="ct-info__value">{PHONE_NUMBER}</span>
             </a>
 
+            <div className="ct-info__card">
+              <span className="ct-info__label">Location</span>
+              <span className="ct-info__value">Madurai, Tamil Nadu, India</span>
+            </div>
+
             <p className="ct-info__note">
-              Prefer to write directly? Email us at any time and a founder will reply.
+              Working Hours: [CONFIRM: Mon–Fri 9:30 AM – 6:30 PM IST] · Response Time: [CONFIRM]. Prefer to write directly? Email us at any time and we will respond.
             </p>
           </aside>
 

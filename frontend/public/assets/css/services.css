@@ -71,20 +71,46 @@
   margin-top: 32px;
 }
 
-/* ---------- Service cards ---------- */
+/* ---------- Service cards (horizontal movable track) ---------- */
 .svc-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-  padding-bottom: clamp(64px, 9vw, 110px);
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 20px;
+  padding: 8px 4px 28px;
+  margin-bottom: clamp(56px, 8vw, 96px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(221, 220, 215, 0.35) transparent;
+}
+
+.svc-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.svc-grid::-webkit-scrollbar-track {
+  background: rgba(221, 220, 215, 0.06);
+  border-radius: 999px;
+}
+
+.svc-grid::-webkit-scrollbar-thumb {
+  background: rgba(221, 220, 215, 0.28);
+  border-radius: 999px;
+}
+
+.svc-grid::-webkit-scrollbar-thumb:hover {
+  background: rgba(221, 220, 215, 0.55);
 }
 
 .svc-card {
-  grid-column: span 2;
+  flex: 0 0 clamp(320px, 32vw, 390px);
+  scroll-snap-align: start;
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 340px;
+  min-height: 480px;
   padding: clamp(24px, 3vw, 36px);
   border: 1px solid rgba(221, 220, 215, 0.14);
   background: rgba(221, 220, 215, 0.03);
@@ -94,7 +120,7 @@
 
 .svc-card:nth-child(4),
 .svc-card:nth-child(5) {
-  grid-column: span 3;
+  flex: 0 0 clamp(320px, 32vw, 390px);
 }
 
 .svc-card:hover {
@@ -260,14 +286,17 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 16px;
-  margin-top: 40px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none !important;
+  list-style-type: none !important;
 }
 
-/* Background line plus a line that draws itself in when the section is visible */
+/* Background line plus a line that draws itself in when the section is visible - ends cleanly at circle 05 */
 .svc-process__line {
   position: absolute;
   left: 26px;
-  right: 26px;
+  right: calc((100% - 64px) / 5 - 26px);
   top: 25px;
   height: 2px;
   background: rgba(221, 220, 215, 0.2);
@@ -290,6 +319,13 @@
 
 .svc-step {
   position: relative;
+  list-style: none !important;
+  list-style-type: none !important;
+}
+
+.svc-step::marker {
+  content: none !important;
+  display: none !important;
 }
 
 .svc-step__dot {
@@ -358,18 +394,8 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .svc-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .svc-card,
-  .svc-card:nth-child(4),
-  .svc-card:nth-child(5) {
-    grid-column: span 1;
-  }
-
-  .svc-card:last-child:nth-child(odd) {
-    grid-column: span 2;
+  .svc-card {
+    flex: 0 0 clamp(300px, 46vw, 380px);
   }
 
   .svc-process {
@@ -383,12 +409,11 @@
 }
 
 @media (max-width: 760px) {
-  .svc-grid,
-  .svc-versus__grid {
-    grid-template-columns: 1fr;
+  .svc-card {
+    flex: 0 0 84vw;
   }
 
-  .svc-card:last-child:nth-child(odd) {
-    grid-column: span 1;
+  .svc-versus__grid {
+    grid-template-columns: 1fr;
   }
 }

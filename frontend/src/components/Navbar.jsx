@@ -52,7 +52,7 @@ export default function Navbar() {
         </nav>
 
         <Link to="/contact" className="btn btn--ghost nav__cta" onClick={closeMenu}>
-          Let&apos;s talk
+          Discuss Your Project
         </Link>
 
         <button

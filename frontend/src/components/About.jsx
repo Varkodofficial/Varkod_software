@@ -1,39 +1,39 @@
-import { useEffect } from 'react'
-import { CONTACT_EMAIL, founders } from '../config.js'
 
-// Big background word for each founder (keep in the same order as config.js)
+import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { founders } from '../config.js'
+
 const bigNames = ['KAVIN', 'RAAGUL', 'VAISHNAVA', 'RITHIK']
 
 const missionVision = [
   {
     label: 'Our mission',
-    text: 'To build software that is reliable, secure and simple to use, so that businesses and everyday people can trust the tools they depend on.',
+    text: 'To develop reliable, useful and accessible technology solutions that help businesses address real challenges and operate more effectively.',
   },
   {
     label: 'Our vision',
-    text: 'To become a software partner that businesses grow with for years, not just for one launch.',
+    text: 'To become a trusted technology partner for businesses seeking meaningful digital transformation and long-term innovation.',
   },
 ]
 
-const values = ['Ownership', 'Clarity', 'Quality', 'Long-term thinking']
+const values = ['Ownership', 'Clarity', 'Quality', 'Long-Term Thinking']
 
 const strengths = [
   {
-    title: 'Different strengths, one direction',
-    text: 'Our founders come from public service and administration, web development, systems engineering and planning. Those different paths give us a wider view of every problem we solve.',
+    title: 'One Team, Every Technology',
+    text: 'Websites, mobile apps, AI agents and custom software under one roof, so your project never gets passed between vendors.',
   },
   {
-    title: 'Clear ownership at every level',
-    text: 'Each founder leads a clear area: direction, finance, delivery, and information and marketing. Every commitment has a name attached to it.',
+    title: 'Clear Ownership',
+    text: 'Every project has a named lead, defined responsibilities and regular progress updates in plain language.',
   },
   {
-    title: 'Built to last',
-    text: 'We write clean, secure code and plan for growth from the start. We stay with you beyond launch, improving and supporting the system as your business grows.',
+    title: 'Built to Last',
+    text: 'Secure, well-structured solutions designed for real daily use, with support and improvements after launch.',
   },
 ]
 
 export default function About() {
-  // Reveal sections as they scroll into view
   useEffect(() => {
     const targets = document.querySelectorAll('[data-reveal]')
     const observer = new IntersectionObserver(
@@ -47,6 +47,7 @@ export default function About() {
       },
       { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
     )
+
     targets.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
@@ -59,17 +60,14 @@ export default function About() {
           <div className="about-hero__copy">
             <p className="eyebrow about-hero__eyebrow">About VARKOD</p>
             <h1 className="about-hero__title">
-              Four founders.
+              Building Technology
               <br />
-              One bond.
-              <br />
-              One vision.
+              With Purpose.
             </h1>
             <p className="about-hero__lead">
-              VARKOD Software Solution was started by four founders who believe good
-              software should be dependable, beautifully built and easy for people to use.
-              We bring different strengths to the table, and that difference is what makes
-              our team strong.
+              VARKOD Software Solutions develops websites, mobile applications,
+              AI agents and digital business systems for organisations looking to
+              modernise and grow.
             </p>
           </div>
 
@@ -83,7 +81,6 @@ export default function About() {
               src="/assets/images/varkod-logo.png"
               alt=""
             />
-            <span className="about-hero__chip">Four founders · One bond</span>
           </div>
         </div>
       </section>
@@ -92,27 +89,28 @@ export default function About() {
       <section className="about-section">
         <div className="container about-story">
           <header data-reveal>
-            <p className="eyebrow">Our story</p>
-            <h2 className="about-title">Started by four. Built on trust.</h2>
+            <p className="eyebrow">Our Story</p>
+            <h2 className="about-title">
+              Building Solutions With Purpose and Clarity.
+            </h2>
           </header>
 
           <div className="about-story__text" data-reveal>
             <p>
-              VARKOD began with a simple conviction: good software should work as well
-              for the people using it as it does for the business that owns it. Four
-              founders came together to turn that conviction into a company. Each of us
-              brings a different path and a different way of seeing problems, and we have
-              chosen to build on that difference.
+              VARKOD Software Solutions is a technology-focused company
+              developing digital products and custom solutions for businesses.
+              Our work spans software development, web and mobile applications,
+              AI agents and business automation.
             </p>
             <p>
-              We are a web and software team. We design and develop modern web
-              applications with React, and build the systems behind them on MySQL, with
-              a focus on clean structure, security and performance from the first line of
-              code.
+              We approach each project by understanding its purpose, identifying
+              the right technology and building solutions with clarity, usability
+              and maintainability in mind.
             </p>
             <p>
-              Starting a company is a decision to stay accountable. We work openly, we
-              review each other&apos;s work, and we stay with every project after launch.
+              Our focus extends beyond writing code. We value clear communication,
+              responsible development and continuous improvements that help
+              clients make the most of their technology.
             </p>
           </div>
         </div>
@@ -134,7 +132,11 @@ export default function About() {
               </article>
             ))}
 
-            <article className="about-card" data-reveal style={{ '--d': '240ms' }}>
+            <article
+              className="about-card"
+              data-reveal
+              style={{ '--d': '240ms' }}
+            >
               <p className="about-card__label">Our values</p>
               <ul className="values">
                 {values.map((value) => (
@@ -146,7 +148,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* ---------- TEAM ---------- */}
+      {/* ---------- FOUNDERS ---------- */}
       <section className="about-section" id="team">
         <div className="container">
           <header className="about-team__head" data-reveal>
@@ -160,8 +162,11 @@ export default function About() {
 
           <div className="about-team">
             {founders.map((founder, i) => (
-              <article className="profile" key={founder.photo} data-reveal>
-                {/* Full-width name behind the person */}
+              <article
+                className="profile"
+                key={founder.photo}
+                data-reveal
+              >
                 <p className="profile__bigname" aria-hidden="true">
                   {bigNames[i]}
                 </p>
@@ -174,7 +179,6 @@ export default function About() {
                     <p className="profile__focus">{founder.bio}</p>
                   </div>
 
-                  {/* Photo in front, head overlaps the letters */}
                   <div className="profile__photo">
                     <img
                       src={founder.photo}
@@ -184,22 +188,6 @@ export default function About() {
                       loading="lazy"
                       decoding="async"
                     />
-                  </div>
-
-                  <div className="profile__right">
-                    <div className="profile__bg">
-                      <p className="profile__bg-label">Professional background</p>
-                      <p>{founder.background}</p>
-                    </div>
-
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                        `Message for ${founder.name}`,
-                      )}`}
-                      className="btn btn--solid profile__cta"
-                    >
-                      Message the founder <span className="btn__arrow">→</span>
-                    </a>
                   </div>
 
                   <ul className="profile__chips">
@@ -214,12 +202,14 @@ export default function About() {
         </div>
       </section>
 
-      {/* ---------- STRENGTH ---------- */}
+      {/* ---------- WHY VARKOD ---------- */}
       <section className="about-section about-section--tint">
         <div className="container">
           <header data-reveal>
-            <p className="eyebrow">Why we are strong</p>
-            <h2 className="about-title">One team. Three promises.</h2>
+            <p className="eyebrow">Why VARKOD</p>
+            <h2 className="about-title">
+              Smart Technology. Solid Execution.
+            </h2>
           </header>
 
           <div className="strengths">
@@ -242,20 +232,20 @@ export default function About() {
       {/* ---------- CALL TO ACTION ---------- */}
       <section className="cta">
         <div className="container cta__inner" data-reveal>
-          <p className="eyebrow">Work with us</p>
+          <p className="eyebrow">Work With Us</p>
           <h2 className="cta__title">
-            Let&apos;s build something
+            Have an Idea?
             <br />
-            that lasts.
+            Let&apos;s Turn It Into Reality.
           </h2>
           <p className="section__text">
-            Tell us about your idea. We will come back with a clear plan and honest next
-            steps.
+            Tell us about your business challenge or technology idea. Let&apos;s
+            discuss a practical solution and the next steps.
           </p>
           <div className="cta__actions">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="btn btn--solid">
-              Start the conversation <span className="btn__arrow">→</span>
-            </a>
+            <Link to="/contact" className="btn btn--solid">
+              Discuss Your Project <span className="btn__arrow">→</span>
+            </Link>
           </div>
         </div>
       </section>

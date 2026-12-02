@@ -1,4 +1,5 @@
-import { useState } from 'react'
+
+import { useEffect, useState } from 'react'
 import {
   CONTACT_EMAIL,
   PHONE_NUMBER,
@@ -43,6 +44,22 @@ const htmlToPlain = (html) => {
 
 export default function Contact() {
   useReveal()
+
+  // Google indexing: exclude Contact page from search results
+  useEffect(() => {
+    const robotsMeta = document.querySelector('meta[name="robots"]')
+    const previousContent = robotsMeta?.getAttribute('content')
+
+    if (robotsMeta) {
+      robotsMeta.setAttribute('content', 'noindex, follow')
+    }
+
+    return () => {
+      if (robotsMeta && previousContent !== null) {
+        robotsMeta.setAttribute('content', previousContent)
+      }
+    }
+  }, [])
 
   const [form, setForm] = useState(emptyForm)
   const [description, setDescription] = useState('')
@@ -159,8 +176,8 @@ export default function Contact() {
 
       setMessage(
         'Unable to send your enquiry right now. Please try again or email us directly at ' +
-          CONTACT_EMAIL +
-          '.',
+        CONTACT_EMAIL +
+        '.',
       )
     } finally {
       setIsSubmitting(false)
@@ -383,9 +400,8 @@ export default function Contact() {
 
               {message && (
                 <p
-                  className={`ct-status ${
-                    Object.keys(errors).length ? 'is-error' : 'is-success'
-                  }`}
+                  className={`ct-status ${Object.keys(errors).length ? 'is-error' : 'is-success'
+                    }`}
                   role="status"
                   aria-live="polite"
                 >

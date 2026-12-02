@@ -35,6 +35,13 @@ const strengths = [
 
 export default function About() {
   useEffect(() => {
+    // Google indexing: exclude the About page from search results
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex, follow'
+    document.head.appendChild(meta)
+
+    // Existing reveal animation
     const targets = document.querySelectorAll('[data-reveal]')
     const observer = new IntersectionObserver(
       (entries) => {
@@ -49,7 +56,11 @@ export default function About() {
     )
 
     targets.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+
+    return () => {
+      observer.disconnect()
+      document.head.removeChild(meta)
+    }
   }, [])
 
   return (

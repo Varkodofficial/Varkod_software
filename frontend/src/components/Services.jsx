@@ -1,4 +1,5 @@
-import { useRef } from 'react'
+
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
 import { spotlightMove } from '../hooks/spotlight.js'
@@ -80,6 +81,22 @@ const marqueeItems = [
 export default function Services() {
   useReveal()
   const gridRef = useRef(null)
+
+  // Google indexing: exclude Services page from search results
+  useEffect(() => {
+    const robotsMeta = document.querySelector('meta[name="robots"]')
+    const previousContent = robotsMeta?.getAttribute('content')
+
+    if (robotsMeta) {
+      robotsMeta.setAttribute('content', 'noindex, follow')
+    }
+
+    return () => {
+      if (robotsMeta && previousContent !== null) {
+        robotsMeta.setAttribute('content', previousContent)
+      }
+    }
+  }, [])
 
   // Smoothly slide horizontal track when cursor moves towards the right side (near card 03) to reveal 04 and 05
   const handleGridPointerMove = (e) => {

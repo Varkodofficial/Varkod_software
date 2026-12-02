@@ -1,4 +1,5 @@
-import { useState } from 'react'
+
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import useReveal from '../hooks/useReveal.js'
 import { spotlightMove } from '../hooks/spotlight.js'
@@ -108,6 +109,23 @@ const filters = [
 
 export default function Projects() {
   useReveal()
+
+  // Google indexing: exclude Projects page from search results
+  useEffect(() => {
+    const robotsMeta = document.querySelector('meta[name="robots"]')
+    const previousContent = robotsMeta?.getAttribute('content')
+
+    if (robotsMeta) {
+      robotsMeta.setAttribute('content', 'noindex, follow')
+    }
+
+    return () => {
+      if (robotsMeta && previousContent !== null) {
+        robotsMeta.setAttribute('content', previousContent)
+      }
+    }
+  }, [])
+
   const [filter, setFilter] = useState('All')
   const [openId, setOpenId] = useState(null)
 

@@ -231,7 +231,7 @@ export default function Contact() {
             </div>
 
             <p className="ct-info__note">
-              Working Hours: [CONFIRM: Mon–Fri 9:30 AM – 6:30 PM IST] · Response Time: [CONFIRM]. Prefer to write directly? Email us at any time and we will respond.
+              Working Hours: Mon–Fri 9:30 AM – 6:30 PM IST · Response Time: Prefer to write directly? Email us at any time and we will respond.
             </p>
           </aside>
 

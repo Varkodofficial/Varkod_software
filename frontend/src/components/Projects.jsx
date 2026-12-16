@@ -21,9 +21,9 @@ const projects = [
       'College suggestions based on academic eligibility criteria',
       'Curated learning and language acquisition roadmaps',
       'Daily practice exercises and study milestone tracking',
-      'Personalised student progress dashboard [CONFIRM]',
+      'Personalised student progress dashboard',
     ],
-    stack: ['React', 'Vite', 'Node.js', 'PostgreSQL [CONFIRM]'],
+    stack: ['React', 'Vite', 'Node.js', 'PostgreSQL'],
   },
   {
     id: 2,
@@ -31,17 +31,17 @@ const projects = [
     status: 'In Development · Internal Project',
     theme: 'forest',
     mark: 'AI',
-    title: 'Intelligent Query & Workflow Agent [CONFIRM]',
+    title: 'Intelligent Query & Workflow Agent',
     client: 'VARKOD Internal Project',
     challenge:
       'Businesses frequently face high volume repetitive customer inquiries and manual data routing across tools, leading to communication bottlenecks.',
     built: [
       'Automated customer enquiry handling and categorization',
       'Structured information extraction and data routing',
-      'Integration connectors for business communication tools [CONFIRM]',
+      'Integration connectors for business communication tools',
       'Escalation alerts for administrative review',
     ],
-    stack: ['Python [CONFIRM]', 'Node.js', 'Workflow Automation'],
+    stack: ['Python', 'Node.js', 'Workflow Automation'],
   },
   {
     id: 3,
@@ -49,7 +49,7 @@ const projects = [
     status: 'In Development · Confidential Client',
     theme: 'lime',
     mark: 'BS',
-    title: 'Operations Management System [CONFIRM]',
+    title: 'Operations Management System',
     client: 'Confidential Client',
     challenge:
       'Managing inventory, order tracking and team workflows via multiple disconnected spreadsheets led to reporting delays and operational friction.',
@@ -67,7 +67,7 @@ const projects = [
     status: 'In Development · Confidential Client',
     theme: 'split',
     mark: 'WP',
-    title: 'Corporate Digital Presence Platform [CONFIRM]',
+    title: 'Corporate Digital Presence Platform',
     client: 'Confidential Client',
     challenge:
       'The client required a modern, responsive website to clearly present their services to international business prospects and capture verified enquiries.',
@@ -85,7 +85,7 @@ const projects = [
     status: 'In Development · Internal Concept',
     theme: 'paper',
     mark: 'MA',
-    title: 'Client Service & Booking Mobile App [CONFIRM]',
+    title: 'Client Service & Booking Mobile App',
     client: 'Internal Concept',
     challenge:
       'Service businesses require real-time appointment scheduling, booking confirmations, and direct customer notifications without manual coordination.',
@@ -95,7 +95,7 @@ const projects = [
       'Secure authentication and user profile management',
       'Cross-platform Android & iOS interface framework',
     ],
-    stack: ['Mobile Framework [CONFIRM]', 'Node.js API'],
+    stack: ['Mobile Framework', 'Node.js API'],
   },
 ]
 
